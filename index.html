@@ -1,376 +1,1441 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Architecture of Ethical Reasoning</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- 
-    Chosen Palette: Professional Indigo & Slate
-    Application Structure Plan: A thematic SPA divided into five core sections that mirror the essay's logical flow but are presented for interactive exploration. 1) Introduction with a "Gaming Discovery" hook. 2) A section detailing the Personal Reality Framework (PRF). 3) A deep dive into the "Three Universal Coordination Principles." 4) An interactive "Ethical Logic Toolkit" where users can explore ATL, STIT, and Coalition Logic. 5) A capstone "Ethical Cartography" simulation where users apply the entire framework to the AI Ethics case study. This structure guides the user from the foundational discovery to practical application, making the framework a usable tool rather than just a theoretical text.
-    Visualization & Content Choices: Report Info: Gaming Discovery Data -> Goal: Show evidence -> Viz: Bar Chart -> Interaction: Hover to see data points. -> Justification: The bar chart makes the performance advantages of diverse teams immediately apparent and impactful. -> Library: Chart.js. Report Info: PRF Components -> Goal: Explain -> Viz: Clickable cards -> Interaction: Click reveals details of each component (B, R, O, A+, C) and the UEV. Report Info: ATCF Components -> Goal: Explain measurement -> Viz: Doughnut Chart -> Interaction: Hover for component descriptions -> Justification: A doughnut chart is a good way to show a whole composed of parts (the ATCF score). -> Library: Chart.js. Report Info: Logical Tools -> Goal: Explain -> Viz: Tabbed interface for ATL, STIT, Coalition Logic -> Interaction: User clicks tabs to switch between explanations of the logical tools. Report Info: AI Ethics Case Study -> Goal: Simulate -> Viz: Step-by-step interactive workflow -> Interaction: User clicks through the 6 steps of the Ethical Cartography process, seeing how each tool is applied to generate a robust solution. This makes the abstract process concrete and actionable.
-    CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
-    -->
+    <title>Introduction to Ethics: Understanding the Course Foundation</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9; /* slate-100 */
-            color: #334155; /* slate-700 */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
-        .section-title {
-            color: #4338ca; /* indigo-700 */
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
         }
-        .interactive-card {
-            transition: all 0.3s ease-in-out;
-            border: 1px solid #cbd5e1; /* slate-300 */
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
         }
-        .interactive-card:hover, .interactive-card.active {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            border-color: #4f46e5; /* indigo-600 */
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
         }
-        .chart-container {
-            position: relative;
-            height: 300px;
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn:focus {
+            background: #2980b9;
+            transform: translateY(-2px);
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .nav-btn.active {
+            background: #e74c3c;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .module {
+            display: none;
+        }
+
+        .module.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            margin: 20px 0 10px 0;
+        }
+
+        .concept-box {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .concept-box.important {
+            background: #fff3cd;
+            border-left-color: #f39c12;
+        }
+
+        .concept-box.critical {
+            background: #f8d7da;
+            border-left-color: #e74c3c;
+        }
+
+        .concept-box.success {
+            background: #d4edda;
+            border-left-color: #27ae60;
+        }
+
+        .scenario-card {
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .scenario-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .os-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .os-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .os-card {
+            padding: 20px;
+            border-radius: 8px;
+            border: 3px solid;
+        }
+
+        .os1-card {
+            background: #ffebee;
+            border-color: #c62828;
+        }
+
+        .os2-card {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+        }
+
+        .os-header {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .abcd-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .abcd-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .abcd-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .abcd-letter {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .abcd-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .checkpoint {
+            background: #e8f4f8;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .checkpoint-title {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question {
+            margin: 20px 0;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .option-btn {
+            display: block;
             width: 100%;
-            max-width: 600px;
-            margin: auto;
+            text-align: left;
+            background: white;
+            border: 2px solid #bdc3c7;
+            padding: 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
         }
-        .tab-btn.active {
-            background-color: #4f46e5;
+
+        .option-btn:hover, .option-btn:focus {
+            background: #ecf0f1;
+            border-color: #3498db;
+            outline: 2px solid #3498db;
+            outline-offset: 2px;
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #f8d7da;
+            border-color: #e74c3c;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #27ae60;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #e74c3c;
+            color: #721c24;
+        }
+
+        .btn-primary {
+            background: #3498db;
             color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin: 10px 5px;
         }
-        .step-item.active .step-circle {
-            background-color: #4f46e5;
+
+        .btn-primary:hover, .btn-primary:focus {
+            background: #2980b9;
+            transform: translateY(-2px);
+            outline: 2px solid #2c3e50;
+            outline-offset: 2px;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
             color: white;
-            border-color: #4f46e5;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin: 10px 5px;
         }
-         .step-item.active .step-title {
-            color: #4338ca;
+
+        .btn-secondary:hover, .btn-secondary:focus {
+            background: #7f8c8d;
+            outline: 2px solid #2c3e50;
+            outline-offset: 2px;
+        }
+
+        .interactive-scenario {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .scenario-options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .scenario-result {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid;
+            display: none;
+        }
+
+        .scenario-result.show {
+            display: block;
+        }
+
+        .scenario-result.os1-result {
+            border-left-color: #c62828;
+            background: #ffebee;
+        }
+
+        .scenario-result.os2-result {
+            border-left-color: #2e7d32;
+            background: #e8f5e9;
+        }
+
+        .civilization-threat {
+            background: linear-gradient(135deg, #c62828 0%, #e74c3c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .key-insight {
+            background: #fff9e6;
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .key-insight::before {
+            content: "💡 Key Insight";
+            display: block;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .progress-indicator {
+            text-align: center;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-700">
+<body>
+    <div class="container">
+        <header role="banner">
+            <h1>Introduction to Ethics: Foundations for the Information Age</h1>
+            <p class="subtitle">Understanding Why This Course Matters</p>
+        </header>
 
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-indigo-700">Ethical Architecture</h1>
-            <div class="hidden md:flex space-x-6 text-sm">
-                <a href="#foundation" class="text-slate-600 hover:text-indigo-600 transition">Foundation</a>
-                <a href="#principles" class="text-slate-600 hover:text-indigo-600 transition">Principles</a>
-                <a href="#language" class="text-slate-600 hover:text-indigo-600 transition">Language</a>
-                <a href="#toolkit" class="text-slate-600 hover:text-indigo-600 transition">Toolkit</a>
-                <a href="#cartography" class="text-slate-600 hover:text-indigo-600 transition">Cartography</a>
-            </div>
+        <nav role="navigation" aria-label="Module navigation">
+            <button class="nav-btn active" onclick="showModule(0)" aria-label="Module 1: The Foundation">
+                Module 1: Foundation
+            </button>
+            <button class="nav-btn" onclick="showModule(1)" aria-label="Module 2: Operating Systems">
+                Module 2: OS1 vs OS2
+            </button>
+            <button class="nav-btn" onclick="showModule(2)" aria-label="Module 3: Civilizational Stakes">
+                Module 3: Why It Matters
+            </button>
+            <button class="nav-btn" onclick="showModule(3)" aria-label="Module 4: ABCD Framework">
+                Module 4: ABCD Framework
+            </button>
+            <button class="nav-btn" onclick="showModule(4)" aria-label="Module 5: Your Mission">
+                Module 5: Your Mission
+            </button>
+            <button class="nav-btn" onclick="showModule(5)" aria-label="Module 6: Interactive Practice">
+                Module 6: Practice
+            </button>
         </nav>
-    </header>
 
-    <main class="container mx-auto px-6 py-12">
-
-        <section id="intro" class="text-center mb-24">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">The Architecture of Ethical Reasoning</h2>
-            <p class="max-w-3xl mx-auto text-lg text-slate-600">
-                This is a unified framework for applied ethics, moving from abstract theory to a practical science of coordination. It provides worldview-agnostic tools to navigate complex moral decisions and design effective ethical systems.
-            </p>
-        </section>
-
-        <section id="foundation" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part I: The Foundation</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                A key discovery from over 4,000 international gaming sessions grounds this framework: culturally diverse teams consistently outperform homogeneous ones when they focus on coordination capabilities rather than shared beliefs.
-            </p>
-            <div class="bg-white p-8 rounded-xl shadow-lg">
-                <h4 class="text-xl font-bold text-center mb-4">Performance Advantage of Diverse Teams</h4>
-                <div class="chart-container">
-                    <canvas id="performanceChart"></canvas>
+        <main role="main">
+            <!-- MODULE 1: FOUNDATION -->
+            <div id="module0" class="module active content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 1 of 6: The Ethical Foundation
                 </div>
+
+                <h2>You Didn't Choose to Be You</h2>
+
+                <div class="concept-box critical">
+                    <h3><span class="emoji">⚖️</span>The Core Ethical Principle</h3>
+                    <p><strong>Every human being has equal moral worth.</strong></p>
+                    <p>Not because we're all the same—but because <strong>none of us chose our starting point.</strong></p>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">Think About It</div>
+                    <p>You didn't choose:</p>
+                    <ul>
+                        <li>The century you live in</li>
+                        <li>Your biological body</li>
+                        <li>Your native language</li>
+                        <li>Your early environment</li>
+                        <li>Your family's economic situation</li>
+                        <li>The shape of your first thoughts</li>
+                    </ul>
+                    <p><strong>None of us did.</strong></p>
+                </div>
+
+                <h3>The Fundamental Question</h3>
+                <p>Given this reality, ethics asks:</p>
+                <div class="concept-box important">
+                    <p style="font-size: 1.2em; text-align: center;">
+                        <strong>"How should we live—together—in a world of such deep difference and uncertainty?"</strong>
+                    </p>
+                </div>
+
+                <div class="key-insight">
+                    This question becomes especially urgent in the Information Age, where:
+                    <ul>
+                        <li>We have new tools to see problems we couldn't see before (like Galileo's telescope showing Jupiter's moons)</li>
+                        <li>Our actions affect millions of people we'll never meet</li>
+                        <li>Global coordination failures (climate, AI, nuclear weapons) could destroy civilization</li>
+                        <li>We must work with people who have radically different beliefs and values</li>
+                    </ul>
+                </div>
+
+                <h3>Traditional Ethics vs. Information Age Ethics</h3>
+                <p>Traditional ethical frameworks were designed for:</p>
+                <ul>
+                    <li>Small, homogeneous communities</li>
+                    <li>Face-to-face interactions</li>
+                    <li>Shared cultural and religious beliefs</li>
+                    <li>Relatively stable social structures</li>
+                </ul>
+
+                <p>But the Information Age presents new challenges:</p>
+                <ul>
+                    <li>Global interconnection with billions of strangers</li>
+                    <li>Extreme diversity of beliefs and values</li>
+                    <li>Rapid technological change</li>
+                    <li>Complex systems where individual intentions don't match collective outcomes</li>
+                    <li>Existential risks that require unprecedented coordination</li>
+                </ul>
+
+                <div class="concept-box">
+                    <h3>What You'll Learn</h3>
+                    <p>This course teaches you to:</p>
+                    <ol>
+                        <li><strong>Understand traditional ethical theories</strong> (Kant, Mill, Aristotle, Care Ethics)</li>
+                        <li><strong>See their limitations</strong> in complex, diverse, technological societies</li>
+                        <li><strong>Develop new capabilities</strong> for coordination across difference</li>
+                        <li><strong>Apply ethics</strong> to real problems: climate, AI, workplace ethics, justice</li>
+                        <li><strong>Build coherence</strong> in yourself and your communities despite entropy and uncertainty</li>
+                    </ol>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Check Your Understanding</div>
+                    <div class="question">
+                        <div class="question-text">Why does the course say "every human being has equal moral worth"?</div>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">
+                            A) Because all humans are exactly the same
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">
+                            B) Because some religious texts say so
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'q1')">
+                            C) Because none of us chose our starting point in life
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">
+                            D) Because modern society requires us to believe this
+                        </button>
+                        <div id="feedback-q1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="showModule(1)" aria-label="Continue to Module 2">
+                    Continue to Module 2: Operating Systems →
+                </button>
             </div>
-            <div class="mt-12">
-                 <h4 class="text-2xl font-bold text-center mb-6">Your Ethical Mind as Living Architecture: The PRF</h4>
-                 <div class="grid md:grid-cols-3 gap-6">
-                    <div class="col-span-3 md:col-span-1 space-y-4">
-                         <div id="prf-card-b" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>B:</strong> Belief System</div>
-                         <div id="prf-card-r" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>R:</strong> Rule System</div>
-                         <div id="prf-card-o" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>O:</strong> Ontological System</div>
-                         <div id="prf-card-a" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>A+:</strong> Authenticity System</div>
-                         <div id="prf-card-c" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>C:</strong> Coordination Capabilities</div>
-                         <div id="prf-card-uev" class="interactive-card bg-white p-4 rounded-lg cursor-pointer"><strong>UEV:</strong> Unified Experience Vector</div>
-                    </div>
-                    <div id="prf-detail-view" class="md:col-span-2 bg-white p-6 rounded-xl shadow-lg">
-                        <h5 id="prf-detail-title" class="font-bold text-xl mb-2 text-indigo-700">Click a component to learn more</h5>
-                        <p id="prf-detail-text" class="text-slate-600">Your moral reasoning operates through an integrated, measurable system. This Personal Reality Framework (PRF) is the living architecture of your ethical mind.</p>
-                    </div>
-                 </div>
-            </div>
-        </section>
 
-        <section id="principles" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">The Three Universal Coordination Principles</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                Cross-cultural research reveals that all effective ethical coordination, regardless of the specific moral tradition, relies on three organizational principles.
-            </p>
-            <div class="grid md:grid-cols-3 gap-8">
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">1</div>
-                    <h4 class="font-bold text-xl mb-2">Capability-Based Connection</h4>
-                    <p class="text-slate-600">Coordination emerges from recognizing others' ethical capabilities, not from demanding shared beliefs. A utilitarian and a deontologist can work together by respecting each other's analytical strengths.</p>
+            <!-- MODULE 2: OS1 vs OS2 -->
+            <div id="module1" class="module content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 2 of 6: Operating Systems of Thought
                 </div>
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">2</div>
-                    <h4 class="font-bold text-xl mb-2">Temporal Coherence</h4>
-                    <p class="text-slate-600">Ethical decisions must integrate past wisdom, present reality, and future consequences. This ability to maintain coherence across time is a measurable predictor of ethical capability.</p>
-                </div>
-                 <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-4">3</div>
-                    <h4 class="font-bold text-xl mb-2">Cross-Scale Organization</h4>
-                    <p class="text-slate-600">The same architectural principles that enable individual moral agency also enable effective family, institutional, and societal ethics. Ethical systems are fractal.</p>
-                </div>
-            </div>
-        </section>
 
-        <section id="language" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part II: The Language of Capability</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                This framework revolutionizes how we understand ethical statements. Instead of asking what a statement like "We should help the poor" *means* as a universal truth, we ask what *capabilities* an agent needs to work with it effectively.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg p-8">
-                <h4 class="text-xl font-bold text-center">Capability Specification for: "We Should Help the Poor"</h4>
-                <p class="text-center text-sm text-slate-500 mb-8">Effective use of this statement requires four distinct capabilities:</p>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">R</div>
-                        <h5 class="font-semibold mt-4">Recognition</h5>
-                        <p class="text-sm text-slate-500">Ability to identify poverty's impacts.</p>
+                <h2>Two Ways of Thinking: OS1 and OS2</h2>
+
+                <div class="concept-box">
+                    <p>Just like your phone or computer has an operating system (iOS, Android, Windows), humans have <strong>operating systems for thinking and making sense of the world.</strong></p>
+                    <p>Understanding these two systems is crucial for navigating ethics in a diverse, complex world.</p>
+                </div>
+
+                <div class="os-comparison">
+                    <div class="os-card os1-card">
+                        <div class="os-header">OS1: BROA</div>
+                        <p><strong>B</strong>elief<br>
+                        <strong>R</strong>eason<br>
+                        <strong>O</strong>bservation<br>
+                        <strong>A</strong>greement</p>
+                        
+                        <h4>How it works:</h4>
+                        <ol>
+                            <li>I share my beliefs</li>
+                            <li>I give you reasons</li>
+                            <li>I point to observations/facts</li>
+                            <li>I expect you to agree</li>
+                        </ol>
+
+                        <h4>When it works:</h4>
+                        <ul>
+                            <li>✓ We trust the same sources</li>
+                            <li>✓ We value the same things</li>
+                            <li>✓ We're not stressed or threatened</li>
+                            <li>✓ We have capacity for complex thinking</li>
+                        </ul>
+
+                        <h4>When it fails:</h4>
+                        <ul>
+                            <li>✗ Different values</li>
+                            <li>✗ Different "facts"</li>
+                            <li>✗ High stress/survival mode</li>
+                            <li>✗ Power asymmetries</li>
+                            <li>✗ Deep disagreement</li>
+                        </ul>
                     </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">R</div>
-                        <h5 class="font-semibold mt-4">Response</h5>
-                        <p class="text-sm text-slate-500">Procedural knowledge for anti-poverty actions.</p>
-                    </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">C</div>
-                        <h5 class="font-semibold mt-4">Coordination</h5>
-                        <p class="text-sm text-slate-500">Skills to work with others on complementary actions.</p>
-                    </div>
-                    <div>
-                        <div class="mx-auto bg-indigo-100 text-indigo-700 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold">A</div>
-                        <h5 class="font-semibold mt-4">Assessment</h5>
-                        <p class="text-sm text-slate-500">Meta-capacity to evaluate and improve strategies.</p>
+
+                    <div class="os-card os2-card">
+                        <div class="os-header">OS2: Capability-Based</div>
+                        <p><strong>Coordination under difference</strong></p>
+                        
+                        <h4>How it works:</h4>
+                        <p>Instead of asking "What do we all believe?" it asks:</p>
+                        <ul>
+                            <li>"What abilities enable cooperation?"</li>
+                            <li>"What skills are needed?"</li>
+                            <li>"What tools would help?"</li>
+                            <li>"Can we build this despite disagreement?"</li>
+                        </ul>
+
+                        <h4>Key principle:</h4>
+                        <p><strong>You don't have to believe what I believe. But can we build something together, despite that?</strong></p>
+
+                        <h4>When it's essential:</h4>
+                        <ul>
+                            <li>✓ Diverse teams</li>
+                            <li>✓ Global problems (climate, AI, nuclear risk)</li>
+                            <li>✓ Democratic societies</li>
+                            <li>✓ Workplaces with different values</li>
+                            <li>✓ Any situation requiring coordination across difference</li>
+                        </ul>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="toolkit" class="mb-24 pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part III: The Measurement Toolkit</h3>
-             <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                This framework integrates formal logic as a practical toolkit for ethical reasoning. Explore the different tools and their applications below.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg">
-                <div class="flex border-b border-slate-200">
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition active" data-tab="atl">ATL</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="stit">STIT</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="coalition">Coalition Logic</button>
-                    <button class="tab-btn flex-1 p-4 font-semibold text-slate-500 transition" data-tab="atcf">ATCF</button>
+                <h3>A Real Example: Climate Change</h3>
+                <div class="scenario-card">
+                    <div class="scenario-title">OS1 Approach (Fails)</div>
+                    <p><strong>Goal:</strong> Get everyone to agree climate change is real and urgent</p>
+                    <p><strong>Method:</strong> More data, better arguments, convince skeptics</p>
+                    <p><strong>Result:</strong> Endless debate, political polarization, no action</p>
+                    <p><strong>Why it fails:</strong> People have different values, trust different sources, see different "facts"</p>
                 </div>
-                <div class="p-8">
-                    <div id="tab-content-atl" class="tab-content">
-                        <h4 class="text-xl font-bold">Alternating-Time Temporal Logic (ATL)</h4>
-                        <p class="text-sm text-slate-500 mb-4">For Strategic Ethical Analysis</p>
-                        <p>ATL shifts the question from "Is this action right?" to "Do we have a strategy to ensure an ethical outcome?" It transforms abstract moral debate into practical analysis of capabilities and coordination.</p>
-                        <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> "Does our society have coalition strategies to guarantee universal healthcare access, regardless of political opposition or economic shifts?"</p>
-                    </div>
-                    <div id="tab-content-stit" class="tab-content hidden">
-                        <h4 class="text-xl font-bold">"Seeing To It That" Logic (STIT)</h4>
-                        <p class="text-sm text-slate-500 mb-4">For Personal Moral Agency</p>
-                        <p>STIT formalizes individual responsibility. It distinguishes between hoping for an outcome and having the actual capability to ethically ensure it happens. This prevents making commitments based on good intentions alone.</p>
-                         <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> It helps differentiate "I hope I'll be a good parent" (a wish) from "I have the skills and resources to ensure my child receives needed care" (a commitment based on capability).</p>
-                    </div>
-                    <div id="tab-content-coalition" class="tab-content hidden">
-                        <h4 class="text-xl font-bold">Coalition Logic</h4>
-                         <p class="text-sm text-slate-500 mb-4">For Distributed Ethical Responsibility</p>
-                        <p>This tool is for problems no single person can solve. It models how groups can coordinate their capabilities to achieve ethical outcomes that are beyond any individual's power.</p>
-                        <p class="mt-2 text-sm bg-slate-50 p-3 rounded-lg"><strong>Example:</strong> "What combination of roles (HR, leadership, staff) and capabilities is needed to eliminate hiring bias, and how must they coordinate to succeed?"</p>
-                    </div>
-                    <div id="tab-content-atcf" class="tab-content hidden grid md:grid-cols-2 gap-6 items-center">
-                        <div>
-                            <h4 class="text-xl font-bold">Adaptive Temporal Coherence Function (ATCF)</h4>
-                            <p class="text-sm text-slate-500 mb-4">For Mathematical Ethics Across Time</p>
-                            <p>The ATCF is a measurable assessment of an agent's ability to maintain a coherent ethical identity over time. High scores predict superior ethical decision-making. It has four key components.</p>
-                        </div>
-                        <div class="chart-container" style="height: 250px;">
-                             <canvas id="atcfChart"></canvas>
-                        </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">OS2 Approach (Works Better)</div>
+                    <p><strong>Goal:</strong> Build capabilities for coordination despite disagreement</p>
+                    <p><strong>Method:</strong> Ask what capabilities would help regardless of beliefs:</p>
+                    <ul>
+                        <li>Better energy technology (helps everyone, regardless of why they want it)</li>
+                        <li>Economic resilience tools</li>
+                        <li>Risk assessment frameworks</li>
+                        <li>Infrastructure that works for multiple goals</li>
+                    </ul>
+                    <p><strong>Result:</strong> Pragmatic solutions that serve different value systems</p>
+                    <p><strong>Why it works:</strong> Decouples agreement from coordination</p>
+                </div>
+
+                <div class="key-insight">
+                    <strong>Critical Point:</strong> OS2 doesn't mean "giving up truth" or "all beliefs are equal."
+                    <p>It means: <em>We can coordinate action even when we disagree about ultimate truths or values.</em></p>
+                    <p>You keep your beliefs (OS1). But you learn to operate at OS2 when coordination matters more than conversion.</p>
+                </div>
+
+                <h3>Evidence from War-Gaming Studies</h3>
+                <div class="concept-box success">
+                    <p>In high-stakes simulations and global war-gaming exercises:</p>
+                    <ul>
+                        <li><strong>Diverse teams</strong> (different values, backgrounds, beliefs) consistently <strong>outperform</strong> homogeneous teams</li>
+                        <li>Why? Because <strong>adaptable coherence</strong> (OS2) beats forced agreement (OS1)</li>
+                        <li>Truth alone isn't enough—you need coordination across different perspectives</li>
+                    </ul>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Check Your Understanding</div>
+                    <div class="question">
+                        <div class="question-text">What is the main difference between OS1 and OS2?</div>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">
+                            A) OS1 is old-fashioned, OS2 is modern
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'q2')">
+                            B) OS1 requires agreement on truth, OS2 enables coordination despite disagreement
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">
+                            C) OS1 is for science, OS2 is for politics
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">
+                            D) OS2 means all beliefs are equally valid
+                        </button>
+                        <div id="feedback-q2" class="feedback"></div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="cartography" class="pt-8">
-            <h3 class="text-3xl font-bold text-center mb-2 section-title">Part IV: Applied Integration - Ethical Cartography</h3>
-            <p class="text-center max-w-2xl mx-auto mb-12 text-slate-600">
-                Ethical Cartography is the unified process in action. It's about mapping a moral territory and designing navigation routes, not just arguing about destinations. Let's apply it to the challenge of developing AI Ethics Guidelines.
-            </p>
-            <div class="bg-white rounded-xl shadow-lg p-8">
-                 <div class="flex flex-col md:flex-row gap-8">
-                    <div class="w-full md:w-1/3 space-y-2">
-                        <div id="step-1" class="step-item interactive-card p-3 rounded-lg cursor-pointer active">
-                            <h5 class="step-title font-semibold">1. Cross-Scale Analysis</h5>
-                        </div>
-                        <div id="step-2" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                            <h5 class="step-title font-semibold">2. PRF Proposition Development</h5>
-                        </div>
-                        <div id="step-3" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">3. Strategic Analysis (ATL)</h5>
-                        </div>
-                        <div id="step-4" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">4. Agency Assessment (STIT)</h5>
-                        </div>
-                         <div id="step-5" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">5. Temporal Check (ATCF)</h5>
-                        </div>
-                         <div id="step-6" class="step-item interactive-card p-3 rounded-lg cursor-pointer">
-                             <h5 class="step-title font-semibold">6. Game-Theoretic Validation</h5>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-2/3 bg-slate-50 p-6 rounded-lg">
-                        <h4 id="step-detail-title" class="font-bold text-xl mb-2 text-indigo-700"></h4>
-                        <p id="step-detail-text" class="text-slate-600"></p>
-                    </div>
-                 </div>
+                <button class="btn-secondary" onclick="showModule(0)">← Back to Module 1</button>
+                <button class="btn-primary" onclick="showModule(2)">Continue to Module 3: Why It Matters →</button>
             </div>
-        </section>
 
-    </main>
-    <footer class="text-center py-8 text-sm text-slate-500">
-        <p>The Architecture of Ethical Reasoning: A Unified Framework. FAIM-QIRF.</p>
-        <a href="https://rmertzman-tech.github.io/capability-coordination-framework/index.html" class="hover:text-indigo-600 underline" target="_blank">Technical Repository</a>
-    </footer>
+            <!-- MODULE 3: CIVILIZATIONAL STAKES -->
+            <div id="module2" class="module content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 3 of 6: Civilizational Stakes
+                </div>
+
+                <h2>Why This Matters: Coordination Failures Could Destroy Civilization</h2>
+
+                <div class="concept-box critical">
+                    <h3><span class="emoji">⚠️</span>The Central Problem</h3>
+                    <p>The biggest threats facing humanity are all <strong>coordination failures under deep disagreement</strong>:</p>
+                </div>
+
+                <div class="civilization-threat">
+                    <h3><span class="emoji">☢️</span>Nuclear Escalation</h3>
+                    <p>Countries that hate each other must coordinate to not end the world</p>
+                    <p><strong>OS1 approach:</strong> "Get them to agree we're right" → Fails, escalation continues</p>
+                    <p><strong>OS2 approach:</strong> "Build coordination capabilities despite disagreement" → Arms control treaties, verification mechanisms</p>
+                </div>
+
+                <div class="civilization-threat">
+                    <h3><span class="emoji">🤖</span>Uncontrolled AI</h3>
+                    <p>Nations competing for AI supremacy must coordinate to not build something that destroys us all</p>
+                    <p><strong>OS1 approach:</strong> "Everyone agree on AI values" → Impossible, values differ radically</p>
+                    <p><strong>OS2 approach:</strong> "Build safety capabilities that work across value systems" → Technical safety standards, international protocols</p>
+                </div>
+
+                <div class="civilization-threat">
+                    <h3><span class="emoji">🌍</span>Climate Collapse</h3>
+                    <p>Countries with different beliefs and interests must coordinate to stabilize the atmosphere</p>
+                    <p><strong>OS1 approach:</strong> "Convince everyone climate change is urgent" → Endless debate</p>
+                    <p><strong>OS2 approach:</strong> "Build technologies and systems that serve multiple goals" → Clean energy that's also cheaper, resilience that helps everyone</p>
+                </div>
+
+                <div class="civilization-threat">
+                    <h3><span class="emoji">🔒</span>Technological Authoritarianism</h3>
+                    <p>Societies with different values must coordinate to prevent surveillance states</p>
+                    <p><strong>OS1 approach:</strong> "Get everyone to value freedom the same way" → Cultural imperialism, fails</p>
+                    <p><strong>OS2 approach:</strong> "Build technologies that enable coordination while preserving different conceptions of freedom" → Privacy-preserving tools, decentralized systems</p>
+                </div>
+
+                <h3>The Great Filter Hypothesis</h3>
+                <div class="concept-box important">
+                    <p><strong>Question:</strong> If life is common in the universe, why don't we see evidence of advanced civilizations?</p>
+                    <p><strong>Possible Answer:</strong> There's a "filter"—a stage most civilizations don't pass.</p>
+                    <p><strong>The OS1→OS2 Transition as Filter:</strong></p>
+                    <ol>
+                        <li>Species develops technology (nuclear, AI, bioweapons)</li>
+                        <li>Faces global coordination challenges</li>
+                        <li>Stays stuck in OS1 (can only coordinate when everyone agrees)</li>
+                        <li>Fragments into tribes when stressed</li>
+                        <li>Uses technology to destroy itself</li>
+                    </ol>
+                </div>
+
+                <div class="key-insight">
+                    <strong>Maybe we don't see alien civilizations because they never figured out OS2.</strong>
+                    <p>They stayed stuck in: "We can't work together unless we agree on truth."</p>
+                    <p>And when existential threats arrived, they couldn't coordinate fast enough.</p>
+                </div>
+
+                <h3>What OS1 Produces When It Fails</h3>
+                <div class="scenario-card">
+                    <div class="scenario-title">The Death Spiral</div>
+                    <ol>
+                        <li><strong>Diversity is natural</strong> → People have different values, beliefs, experiences</li>
+                        <li><strong>OS1 says:</strong> "We can't cooperate unless we agree"</li>
+                        <li><strong>Attempts to force agreement:</strong>
+                            <ul>
+                                <li>Suppress dissent</li>
+                                <li>Demonize the other side</li>
+                                <li>Polarize into camps</li>
+                                <li>Winner-take-all politics</li>
+                            </ul>
+                        </li>
+                        <li><strong>Result:</strong> Coordination breakdown, conflict, potential civilizational collapse</li>
+                    </ol>
+                </div>
+
+                <h3>What OS2 Enables</h3>
+                <div class="scenario-card">
+                    <div class="scenario-title">The Coordination Path</div>
+                    <ol>
+                        <li><strong>Diversity is natural</strong> → People have different values, beliefs, experiences</li>
+                        <li><strong>OS2 says:</strong> "We can coordinate despite disagreement"</li>
+                        <li><strong>Build capabilities:</strong>
+                            <ul>
+                                <li>Understanding others' operating systems</li>
+                                <li>Finding structural solutions that work for different values</li>
+                                <li>Creating spaces for coordination across difference</li>
+                                <li>Developing tools that serve multiple goals</li>
+                            </ul>
+                        </li>
+                        <li><strong>Result:</strong> Resilient coordination, innovation from diversity, civilizational survival and flourishing</li>
+                    </ol>
+                </div>
+
+                <div class="concept-box critical">
+                    <h3>Your Role</h3>
+                    <p>This course is teaching you a <strong>civilizational capacity</strong> that most people don't have:</p>
+                    <ul>
+                        <li>The ability to coordinate across deep difference</li>
+                        <li>Understanding disagreement without fear</li>
+                        <li>Contributing to coherence in a fragmenting world</li>
+                    </ul>
+                    <p><strong>This is not optional. This is survival.</strong></p>
+                    <p>We need you to develop this capacity—for yourself, your community, and potentially for the species.</p>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Check Your Understanding</div>
+                    <div class="question">
+                        <div class="question-text">Why might the "Great Filter" be related to OS1 vs OS2?</div>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">
+                            A) Advanced civilizations naturally develop OS2
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'q3')">
+                            B) Species stuck in OS1 can't coordinate at the scale needed to survive existential threats
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">
+                            C) OS2 is too difficult for any species to develop
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">
+                            D) Alien civilizations don't face coordination problems
+                        </button>
+                        <div id="feedback-q3" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" onclick="showModule(1)">← Back to Module 2</button>
+                <button class="btn-primary" onclick="showModule(3)">Continue to Module 4: ABCD Framework →</button>
+            </div>
+
+            <!-- MODULE 4: ABCD FRAMEWORK -->
+            <div id="module3" class="module content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 4 of 6: The ABCD Framework
+                </div>
+
+                <h2>Coherence as the Core of Ethics</h2>
+
+                <div class="concept-box">
+                    <h3>What is Coherence?</h3>
+                    <p><strong>Coherence = Your ability to integrate your past, present, and imagined future into a viable whole, in a world where entropy, uncertainty, and disagreement are facts of life.</strong></p>
+                    <p>This is not easy. It takes energy. It takes modeling. And it takes ethics.</p>
+                </div>
+
+                <div class="key-insight">
+                    Ethics in an entropic world is not about following rules.<br>
+                    <strong>Ethics is the art of maintaining coherence in the face of entropy.</strong>
+                </div>
+
+                <h3>The ABCD of Ethical Coherence</h3>
+                <p>To navigate this challenge, we need four interdependent capacities:</p>
+
+                <div class="abcd-grid">
+                    <div class="abcd-card">
+                        <div class="abcd-letter">A</div>
+                        <div class="abcd-name">Agency</div>
+                        <p><strong>Can I act meaningfully across time under uncertainty?</strong></p>
+                        <p>The capacity to:</p>
+                        <ul>
+                            <li>Make real choices</li>
+                            <li>Plan for the future</li>
+                            <li>Adapt when things change</li>
+                            <li>Act on your values</li>
+                        </ul>
+                        <p><em>Without agency, you're just reacting.</em></p>
+                    </div>
+
+                    <div class="abcd-card">
+                        <div class="abcd-letter">B</div>
+                        <div class="abcd-name">Beauty / Beyond</div>
+                        <p><strong>What attracts me toward a better future?</strong></p>
+                        <p>The pull of:</p>
+                        <ul>
+                            <li>Meaning</li>
+                            <li>Purpose</li>
+                            <li>Aspiration</li>
+                            <li>What feels "right"</li>
+                        </ul>
+                        <p><em>Without beauty, ethics becomes grinding duty.</em></p>
+                    </div>
+
+                    <div class="abcd-card">
+                        <div class="abcd-letter">C</div>
+                        <div class="abcd-name">Context</div>
+                        <p><strong>Where am I, and what's shaping my possibilities?</strong></p>
+                        <p>Understanding:</p>
+                        <ul>
+                            <li>Your environment</li>
+                            <li>Social structures</li>
+                            <li>Power dynamics</li>
+                            <li>Available resources</li>
+                        </ul>
+                        <p><em>Without context awareness, you misjudge what's possible.</em></p>
+                    </div>
+
+                    <div class="abcd-card">
+                        <div class="abcd-letter">D</div>
+                        <div class="abcd-name">Dynamics</div>
+                        <p><strong>Can I adapt without losing myself?</strong></p>
+                        <p>The ability to:</p>
+                        <ul>
+                            <li>Learn from experience</li>
+                            <li>Update beliefs</li>
+                            <li>Change strategies</li>
+                            <li>Grow while staying coherent</li>
+                        </ul>
+                        <p><em>Without dynamics, you're rigid or chaotic.</em></p>
+                    </div>
+                </div>
+
+                <h3>How ABCD Works Together</h3>
+                <div class="scenario-card">
+                    <div class="scenario-title">Example: Choosing a Career Path</div>
+                    
+                    <p><strong>A (Agency):</strong> Do I have the capacity to make this choice? Or am I too stressed, too constrained, too damaged to act meaningfully?</p>
+                    
+                    <p><strong>B (Beauty):</strong> What pulls me forward? What kind of future do I want to build toward? What feels meaningful?</p>
+                    
+                    <p><strong>C (Context):</strong> What are my actual constraints? Economic situation? Family obligations? Job market? Social support?</p>
+                    
+                    <p><strong>D (Dynamics):</strong> Can I adapt if things change? Will this path allow me to grow? Or will it lock me into rigidity?</p>
+                    
+                    <p><strong>The ethical choice emerges from integrating all four.</strong></p>
+                </div>
+
+                <h3>Why "Coherence" Instead of "Happiness" or "Success"?</h3>
+                <div class="concept-box important">
+                    <p><strong>Happiness</strong> is too narrow—you can be happy while destroying yourself</p>
+                    <p><strong>Success</strong> is context-dependent—success at what? By whose standards?</p>
+                    <p><strong>Coherence</strong> is fundamental—it's the ability to maintain yourself as a viable agent across time, despite entropy</p>
+                    <p>You can be coherent and struggling. You can be incoherent and superficially happy.</p>
+                    <p><strong>Coherence is about sustainability of selfhood, not optimization of pleasure.</strong></p>
+                </div>
+
+                <h3>Coherence at Different Scales</h3>
+                <div class="concept-box">
+                    <p><strong>Individual:</strong> Can I integrate my past, present, and future into a viable self?</p>
+                    <p><strong>Relationship:</strong> Can we coordinate our individual coherences without destroying each other?</p>
+                    <p><strong>Team/Organization:</strong> Can we build shared goals while respecting individual differences?</p>
+                    <p><strong>Society:</strong> Can we coordinate at scale despite deep disagreement?</p>
+                    <p><strong>Civilization:</strong> Can humanity navigate existential risks while maintaining diversity?</p>
+                    <p><em>Ethics operates at ALL these scales simultaneously.</em></p>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Check Your Understanding</div>
+                    <div class="question">
+                        <div class="question-text">Why does the course focus on "coherence" rather than "happiness"?</div>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q4')">
+                            A) Because happiness is impossible to achieve
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'q4')">
+                            C) Because coherence is about sustainable selfhood across time, not just pleasure optimization
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q4')">
+                            B) Because traditional ethics already focuses on happiness
+                        </button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'q4')">
+                            D) Because the course rejects the value of happiness
+                        </button>
+                        <div id="feedback-q4" class="feedback"></div>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" onclick="showModule(2)">← Back to Module 3</button>
+                <button class="btn-primary" onclick="showModule(4)">Continue to Module 5: Your Mission →</button>
+            </div>
+
+            <!-- MODULE 5: YOUR MISSION -->
+            <div id="module4" class="module content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 5 of 6: Your Mission in This Course
+                </div>
+
+                <h2>What You Will Learn and Why It Matters</h2>
+
+                <div class="concept-box critical">
+                    <h3><span class="emoji">🎯</span>This Course Is Not Just About Learning Concepts</h3>
+                    <p><strong>It's about upgrading your operating system for thinking about ethics.</strong></p>
+                </div>
+
+                <h3>You Don't Have to Give Up OS1</h3>
+                <div class="concept-box success">
+                    <p>Keep your beliefs. Keep your values. Keep your commitments to truth.</p>
+                    <p><strong>BUT:</strong> Learn how to operate at OS2 when coordination matters more than conversion.</p>
+                    <p>This isn't moral relativism. It's <strong>coordination capacity</strong>.</p>
+                </div>
+
+                <h3>By the End of This Course, You Will Be Able To:</h3>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">1. Understand Traditional Ethics AND Its Limits</div>
+                    <ul>
+                        <li>Master Kant, Mill, Aristotle, Care Ethics</li>
+                        <li>See what they illuminate</li>
+                        <li>Recognize where they break down in complex, diverse societies</li>
+                        <li>Use them as tools rather than dogmas</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">2. Coordinate Across Difference</div>
+                    <ul>
+                        <li>Work with people who think completely differently than you</li>
+                        <li>Understand their operating systems without adopting them</li>
+                        <li>Find structural solutions that work for different value systems</li>
+                        <li>Build coalitions despite deep disagreement</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">3. Navigate Complexity Without Fear</div>
+                    <ul>
+                        <li>Recognize emergent ethical failures (like Schelling's segregation)</li>
+                        <li>Understand system design, not just individual intent</li>
+                        <li>See how harm can emerge from well-intentioned people in bad systems</li>
+                        <li>Design better systems, not just preach better behavior</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">4. Build and Maintain Coherence</div>
+                    <ul>
+                        <li>Use the ABCD framework to navigate real dilemmas</li>
+                        <li>Integrate your past, present, and future meaningfully</li>
+                        <li>Adapt without fragmenting</li>
+                        <li>Act with agency even under constraints</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-title">5. Apply Ethics to Real-World Problems</div>
+                    <ul>
+                        <li>Climate change (coordination across nations)</li>
+                        <li>AI safety (building systems that serve different values)</li>
+                        <li>Workplace ethics (navigating power and extraction)</li>
+                        <li>Justice and inequality (designing fair systems)</li>
+                        <li>Personal relationships (coordinating coherences)</li>
+                    </ul>
+                </div>
+
+                <h3>What Makes This Different from Traditional Ethics Courses?</h3>
+
+                <div class="os-comparison">
+                    <div class="os-card os1-card">
+                        <div class="os-header">Traditional Approach</div>
+                        <ul>
+                            <li>Study theories as competing truth claims</li>
+                            <li>Debate which theory is "correct"</li>
+                            <li>Assume rational agreement is possible</li>
+                            <li>Focus on individual moral reasoning</li>
+                            <li>Ignore biological and systemic constraints</li>
+                        </ul>
+                    </div>
+
+                    <div class="os-card os2-card">
+                        <div class="os-header">This Course's Approach</div>
+                        <ul>
+                            <li>Study theories as tools with different uses</li>
+                            <li>Learn when each theory applies and fails</li>
+                            <li>Build capacity for coordination despite disagreement</li>
+                            <li>Address individual AND systemic ethics</li>
+                            <li>Integrate biology, neuroscience, systems thinking</li>
+                            <li>Develop practical capabilities, not just knowledge</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>The Skills You're Building</h3>
+                <div class="concept-box">
+                    <p>This course develops <strong>civilizational-level capabilities</strong>:</p>
+                    <ol>
+                        <li><strong>OS2 Thinking:</strong> Coordinate without requiring agreement</li>
+                        <li><strong>Systems Awareness:</strong> See emergent patterns, not just individual actors</li>
+                        <li><strong>ABCD Navigation:</strong> Build coherence across scales</li>
+                        <li><strong>Complexity Tolerance:</strong> Act meaningfully despite uncertainty</li>
+                        <li><strong>Cross-Difference Communication:</strong> Understand radically different perspectives</li>
+                    </ol>
+                </div>
+
+                <div class="key-insight">
+                    <strong>This is not just academic.</strong>
+                    <p>These capabilities determine whether:</p>
+                    <ul>
+                        <li>You can navigate workplaces without losing yourself</li>
+                        <li>You can build relationships across difference</li>
+                        <li>You can contribute to solving civilizational problems</li>
+                        <li>You can maintain coherence in an entropic world</li>
+                    </ul>
+                </div>
+
+                <h3>The Challenge</h3>
+                <div class="concept-box critical">
+                    <p>This course will challenge you to:</p>
+                    <ul>
+                        <li>Question assumptions you've held your whole life</li>
+                        <li>Understand perspectives you strongly disagree with</li>
+                        <li>Hold complexity without collapsing into simplification</li>
+                        <li>Take responsibility for building better systems, not just criticizing bad ones</li>
+                        <li>Develop capabilities that most people never acquire</li>
+                    </ul>
+                    <p><strong>This is not easy. But it's necessary.</strong></p>
+                </div>
+
+                <div class="concept-box success">
+                    <h3>The Promise</h3>
+                    <p>If you engage with this course seriously, you will:</p>
+                    <ul>
+                        <li>Understand yourself and others more deeply</li>
+                        <li>Navigate moral dilemmas with more clarity and confidence</li>
+                        <li>Build stronger relationships across difference</li>
+                        <li>Contribute to coordination at scales beyond yourself</li>
+                        <li>Develop skills that increase in value as the world becomes more complex</li>
+                    </ul>
+                    <p><strong>You will become someone capable of building coherence in a fragmenting world.</strong></p>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Reflection Question</div>
+                    <p><strong>Think about a real situation where you've seen OS1 fail and OS2 might have worked better:</strong></p>
+                    <ul>
+                        <li>A political debate that went nowhere</li>
+                        <li>A workplace conflict that escalated</li>
+                        <li>A family disagreement that couldn't be resolved</li>
+                        <li>A social issue where "more facts" didn't help</li>
+                    </ul>
+                    <p><em>This will be our focus: developing the capabilities to handle situations like this more effectively.</em></p>
+                </div>
+
+                <button class="btn-secondary" onclick="showModule(3)">← Back to Module 4</button>
+                <button class="btn-primary" onclick="showModule(5)">Continue to Module 6: Practice →</button>
+            </div>
+
+            <!-- MODULE 6: INTERACTIVE PRACTICE -->
+            <div id="module5" class="module content">
+                <div class="progress-indicator" role="status" aria-live="polite">
+                    Module 6 of 6: Practice Scenarios
+                </div>
+
+                <h2>Test Your Understanding: OS1 vs OS2 in Action</h2>
+
+                <div class="interactive-scenario">
+                    <h3>Scenario 1: Workplace Overtime Policy</h3>
+                    <p>Your company just announced mandatory overtime. You're exhausted and need boundaries, but management says everyone must "step up." How do you respond?</p>
+                    
+                    <div class="scenario-options">
+                        <button class="btn-primary" onclick="showScenarioResult('overtime', 'os1')">
+                            Use OS1 Approach
+                        </button>
+                        <button class="btn-primary" onclick="showScenarioResult('overtime', 'os2')">
+                            Use OS2 Approach
+                        </button>
+                    </div>
+
+                    <div id="overtime-os1" class="scenario-result os1-result">
+                        <h4>OS1 Response: Agreement-Seeking</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <ul>
+                            <li>"Studies show overtime reduces productivity"</li>
+                            <li>"The data on burnout is clear"</li>
+                            <li>"Employees need work-life balance"</li>
+                        </ul>
+                        <p><strong>What actually happens:</strong></p>
+                        <p>Your boss says: "We don't have a choice—the client demands it. If you're not committed, maybe this isn't the right job for you."</p>
+                        <p><strong>Why OS1 failed:</strong> You weren't disagreeing about facts—you were disagreeing about what matters. Your boss has different values. Your data doesn't change that.</p>
+                    </div>
+
+                    <div id="overtime-os2" class="scenario-result os2-result">
+                        <h4>OS2 Response: Capability-Based Coordination</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <p>Ask different questions:</p>
+                        <ul>
+                            <li>"What capability does the company actually need?" (More output? Better quality?)</li>
+                            <li>"What capabilities do workers need?" (Predictable schedules? Rest?)</li>
+                            <li>"Can we build a system that provides both WITHOUT forcing value agreement?"</li>
+                        </ul>
+                        <p><strong>Possible solutions:</strong></p>
+                        <ul>
+                            <li>Voluntary overtime with premium pay (respects those who want money AND those who want time)</li>
+                            <li>Core hours + flex scheduling (company gets coverage, workers get boundaries)</li>
+                            <li>Productivity bonuses instead of hour requirements (different path to same goal)</li>
+                        </ul>
+                        <p><strong>Why OS2 works better:</strong> You didn't force your boss to believe what you believe. But you coordinated a solution that works for different value systems.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-scenario">
+                    <h3>Scenario 2: Family Political Disagreement</h3>
+                    <p>At a family dinner, your uncle starts talking politics. You completely disagree with his views. The conversation is getting heated. How do you respond?</p>
+                    
+                    <div class="scenario-options">
+                        <button class="btn-primary" onclick="showScenarioResult('family', 'os1')">
+                            Use OS1 Approach
+                        </button>
+                        <button class="btn-primary" onclick="showScenarioResult('family', 'os2')">
+                            Use OS2 Approach
+                        </button>
+                    </div>
+
+                    <div id="family-os1" class="scenario-result os1-result">
+                        <h4>OS1 Response: Agreement-Seeking</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <ul>
+                            <li>Present facts contradicting his claims</li>
+                            <li>Argue why his reasoning is flawed</li>
+                            <li>Try to convince him he's wrong</li>
+                        </ul>
+                        <p><strong>What actually happens:</strong></p>
+                        <p>He gets defensive, doubles down, finds "alternative facts," questions your sources. The dinner is ruined. Family relationships strained. Nobody changed their mind.</p>
+                        <p><strong>Why OS1 failed:</strong> Political beliefs aren't just about facts—they're about values, identity, tribal belonging. Attacking them feels like attacking the person.</p>
+                    </div>
+
+                    <div id="family-os2" class="scenario-result os2-result">
+                        <h4>OS2 Response: Capability-Based Coordination</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <p>Ask different questions:</p>
+                        <ul>
+                            <li>"What do we both want for our community?" (Safety? Prosperity? Opportunity?)</li>
+                            <li>"Can we identify shared goals despite different beliefs about how to get there?"</li>
+                            <li>"What would it take to at least understand why the other sees it this way?"</li>
+                        </ul>
+                        <p><strong>Possible outcomes:</strong></p>
+                        <ul>
+                            <li>Discover you both want similar things (safe neighborhoods, good jobs) but have different theories about causes</li>
+                            <li>Agree to disagree on values while coordinating on practical family matters</li>
+                            <li>Preserve the relationship even with deep disagreement</li>
+                            <li>Model for younger family members that coordination ≠ agreement</li>
+                        </ul>
+                        <p><strong>Why OS2 works better:</strong> You're not trying to change his beliefs. You're building capacity to coordinate despite difference. The relationship survives.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-scenario">
+                    <h3>Scenario 3: Group Project with Different Work Styles</h3>
+                    <p>You're in a team where some people want detailed planning before starting, others want to just dive in and iterate. The conflict is preventing progress. How do you respond?</p>
+                    
+                    <div class="scenario-options">
+                        <button class="btn-primary" onclick="showScenarioResult('project', 'os1')">
+                            Use OS1 Approach
+                        </button>
+                        <button class="btn-primary" onclick="showScenarioResult('project', 'os2')">
+                            Use OS2 Approach
+                        </button>
+                    </div>
+
+                    <div id="project-os1" class="scenario-result os1-result">
+                        <h4>OS1 Response: Agreement-Seeking</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <ul>
+                            <li>Argue for your preferred approach</li>
+                            <li>Present evidence that your method is "better"</li>
+                            <li>Try to get everyone to adopt the same work style</li>
+                        </ul>
+                        <p><strong>What actually happens:</strong></p>
+                        <p>People dig in. The "planners" cite studies showing planning prevents errors. The "iterators" cite studies showing flexibility leads to innovation. Time wasted debating method instead of doing work. Project falls behind.</p>
+                        <p><strong>Why OS1 failed:</strong> There isn't one "correct" work style. Different approaches work for different people and different tasks.</p>
+                    </div>
+
+                    <div id="project-os2" class="scenario-result os2-result">
+                        <h4>OS2 Response: Capability-Based Coordination</h4>
+                        <p><strong>Your approach:</strong></p>
+                        <p>Ask different questions:</p>
+                        <ul>
+                            <li>"What does each approach need to work well?"</li>
+                            <li>"Can we structure the project to let different work styles coexist?"</li>
+                            <li>"What capabilities emerge from having both approaches in the team?"</li>
+                        </ul>
+                        <p><strong>Possible solutions:</strong></p>
+                        <ul>
+                            <li>Divide work: Planners handle research/strategy, iterators handle prototyping/testing</li>
+                            <li>Create checkpoints: Plan in short bursts, iterate between them</li>
+                            <li>Recognize diversity is strength: Planners catch errors, iterators find innovations</li>
+                            <li>Build system that accommodates both: Clear milestones (for planners) + flexible paths (for iterators)</li>
+                        </ul>
+                        <p><strong>Why OS2 works better:</strong> You're not forcing everyone into the same mold. You're building a system that leverages different capabilities. The team is stronger for its diversity.</p>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">Final Reflection</div>
+                    <p><strong>After exploring these scenarios, consider:</strong></p>
+                    <ol>
+                        <li>When have you defaulted to OS1 and had it fail?</li>
+                        <li>Can you think of a time when OS2 might have worked better?</li>
+                        <li>What makes OS2 harder to use than OS1?</li>
+                        <li>Why might OS2 be crucial for civilizational survival?</li>
+                    </ol>
+                    <p><em>These questions will guide our work throughout the course.</em></p>
+                </div>
+
+                <div class="concept-box success">
+                    <h3><span class="emoji">🎓</span>You've Completed the Preface Module!</h3>
+                    <p><strong>Key Takeaways:</strong></p>
+                    <ol>
+                        <li>Every human has equal moral worth because none of us chose our starting point</li>
+                        <li>OS1 (agreement-seeking) works in homogeneous groups but fails across difference</li>
+                        <li>OS2 (capability-based coordination) enables cooperation despite disagreement</li>
+                        <li>Civilizational survival may depend on developing OS2 capacity</li>
+                        <li>ABCD framework (Agency, Beauty, Context, Dynamics) guides coherence-building</li>
+                        <li>Ethics is about maintaining coherence in an entropic world</li>
+                    </ol>
+                    <p><strong>You're now ready to begin the full course!</strong></p>
+                </div>
+
+                <button class="btn-secondary" onclick="showModule(4)">← Back to Module 5</button>
+                <button class="btn-primary" onclick="location.reload()">Start Over</button>
+            </div>
+        </main>
+
+        <footer role="contentinfo">
+            <p>Introduction to Ethics: Foundations for the Information Age</p>
+            <p>Interactive Course Preface • Developed for St. Petersburg College Ethics Institute</p>
+        </footer>
+    </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Smooth scroll for nav links
-            document.querySelectorAll('header nav a').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
+        let currentModule = 0;
 
-            // Performance Chart
-            const perfCtx = document.getElementById('performanceChart').getContext('2d');
-            new Chart(perfCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Complex Dilemmas', 'Adaptation', 'Innovation', 'Stakeholder Satisfaction'],
-                    datasets: [{
-                        label: '% Superior Performance of Diverse Teams',
-                        data: [23, 40, 35, 52],
-                        backgroundColor: 'rgba(79, 70, 229, 0.6)',
-                        borderColor: 'rgba(79, 70, 229, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    scales: { y: { beginAtZero: true, max: 60, ticks: { callback: value => value + '%' } } },
-                    plugins: { legend: { display: false } }
+        function showModule(index) {
+            // Hide all modules
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(m => m.classList.remove('active'));
+
+            // Show selected module
+            document.getElementById('module' + index).classList.add('active');
+
+            // Update navigation buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
                 }
             });
 
-            // PRF Details
-            const prfDetails = {
-                b: { title: 'Belief System (B)', text: "Your probability assessments and confidence levels about moral propositions, with measurable neural correlates in prefrontal regions." },
-                r: { title: 'Rule System (R)', text: "Your procedural knowledge for navigating ethical situations, with weighted decision procedures that activate based on context." },
-                o: { title: 'Ontological System (O)', text: "Your fundamental categories for understanding moral reality—concepts of personhood, responsibility, harm, and justice." },
-                a: { title: 'Authenticity System (A+)', text: "Your standards for evaluating alignment with your core identity, including your Identity Kernel (IK), the invariant structures of your ethical self." },
-                c: { title: 'Coordination Capabilities (C)', text: "Your empirically assessed skills for working with others on ethical challenges, including perspective-taking and conflict resolution." },
-                uev: { title: 'Unified Experience Vector (UEV)', text: "The simultaneous, measurable integration of your Global Feeling Tone, Emotional Motivation Vector, Rational Deliberation Vector, and Action Readiness Vector." }
-            };
+            currentModule = index;
 
-            const prfDetailTitle = document.getElementById('prf-detail-title');
-            const prfDetailText = document.getElementById('prf-detail-text');
-            document.querySelectorAll('.interactive-card[id^="prf-card-"]').forEach(card => {
-                card.addEventListener('click', () => {
-                    document.querySelectorAll('.interactive-card[id^="prf-card-"]').forEach(c => c.classList.remove('active'));
-                    card.classList.add('active');
-                    const key = card.id.split('-')[2];
-                    prfDetailTitle.innerText = prfDetails[key].title;
-                    prfDetailText.innerText = prfDetails[key].text;
-                });
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Announce to screen readers
+            const moduleTitle = document.querySelector('#module' + index + ' h2').textContent;
+            announceToScreenReader('Navigated to ' + moduleTitle);
+        }
+
+        function checkAnswer(button, isCorrect, questionId) {
+            const feedback = document.getElementById('feedback-' + questionId);
+            const allButtons = button.parentElement.querySelectorAll('.option-btn');
+
+            // Remove previous states
+            allButtons.forEach(btn => {
+                btn.classList.remove('correct', 'incorrect');
             });
 
-            // Logic Toolkit Tabs
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tab = btn.dataset.tab;
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    tabContents.forEach(content => {
-                        if (content.id === `tab-content-${tab}`) {
-                            content.classList.remove('hidden');
-                        } else {
-                            content.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-            
-            // ATCF Chart
-            const atcfCtx = document.getElementById('atcfChart').getContext('2d');
-            new Chart(atcfCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Historical Continuity (HC)', 'Present Integration (PI)', 'Prospective Coherence (PC)', 'Meta-Constructor Capacity (MCC)'],
-                    datasets: [{
-                        label: 'ATCF Components',
-                        data: [25, 25, 25, 25],
-                        backgroundColor: ['rgba(79, 70, 229, 0.7)', 'rgba(30, 64, 175, 0.7)', 'rgba(129, 140, 248, 0.7)', 'rgba(199, 210, 254, 0.7)'],
-                        borderColor: '#f1f5f9',
-                        borderWidth: 2
-                    }]
-                },
-                options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-            });
-
-            // Cartography Steps
-            const stepDetails = {
-                '1': { title: '1. Cross-Scale Analysis', text: 'Map the coordination requirements across all levels, from individual developers to international bodies. Identify how actions at one scale impact others.' },
-                '2': { title: '2. PRF Proposition Development', text: 'Instead of abstract principles like "AI should be fair," define the specific capabilities development teams must have in their Belief, Rule, and other PRF systems to detect and mitigate bias.' },
-                '3': { title: '3. Strategic Analysis (ATL)', text: 'Use Alternating-Time Temporal Logic to ask: "Does humanity have coalition strategies to ensure ethical AI development, even with conflicting interests and external pressures?" This moves from hope to strategy.' },
-                '4': { title: '4. Agency Assessment (STIT)', text: 'Use STIT logic to identify which specific agents (e.g., a lead engineer, a safety board) have the actual power to "see to it that" an ethical constraint is implemented, clarifying responsibility.' },
-                '5': { title: '5. Temporal Coherence Check (ATCF)', text: 'Assess whether the proposed guidelines will enhance or fragment the long-term ethical coherence of the stakeholders. Will these rules support authentic development or force inauthentic compliance?' },
-                '6': { title: '6. Game-Theoretic Validation', text: 'Test the proposed guidelines in a simulated "game" against serious challenges (e.g., market competition, national security concerns) to ensure they form a "winning strategy" for ethical AI.' }
-            };
-
-            const stepItems = document.querySelectorAll('.step-item');
-            const stepDetailTitle = document.getElementById('step-detail-title');
-            const stepDetailText = document.getElementById('step-detail-text');
-
-            function updateStepView(step) {
-                 stepItems.forEach(item => item.classList.remove('active'));
-                 document.getElementById(`step-${step}`).classList.add('active');
-                 stepDetailTitle.innerText = stepDetails[step].title;
-                 stepDetailText.innerText = stepDetails[step].text;
+            // Mark this button
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '<strong>✓ Correct!</strong> ' + getCorrectFeedback(questionId);
+            } else {
+                button.classList.add('incorrect');
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '<strong>✗ Not quite.</strong> ' + getIncorrectFeedback(questionId);
             }
 
-            stepItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    const step = item.id.split('-')[1];
-                    updateStepView(step);
-                });
+            // Announce to screen readers
+            announceToScreenReader(isCorrect ? 'Correct answer' : 'Incorrect answer. Try again.');
+        }
+
+        function getCorrectFeedback(questionId) {
+            const feedbacks = {
+                'q1': 'Exactly! The foundation of equal moral worth is that none of us chose our starting point—not our genes, family, culture, or circumstances. This makes judgments based purely on these factors unjust.',
+                'q2': 'Exactly! OS1 requires everyone to agree on what\'s true before coordinating. OS2 enables coordination despite disagreement by focusing on capabilities rather than beliefs. This is crucial for diverse societies.',
+                'q3': 'Correct! If civilizations can only coordinate when everyone agrees (OS1), they fragment when diversity increases or stress rises. Without OS2 capacity, they can\'t handle the coordination challenges that come with advanced technology.',
+                'q4': 'Exactly! Coherence is about maintaining yourself as a viable agent across time despite entropy—not just feeling good in the moment. You can be coherent while struggling, or incoherent while superficially happy.'
+            };
+            return feedbacks[questionId] || 'Well done!';
+        }
+
+        function getIncorrectFeedback(questionId) {
+            const feedbacks = {
+                'q1': 'Review the opening section. The key is that NONE of us chose our starting circumstances—not genes, family, culture, or environment. This is what grounds equal moral worth.',
+                'q2': 'Think about the climate example. OS1 tries to get everyone to agree on the same truth. OS2 finds ways to coordinate despite different beliefs. Which approach avoids the endless debate?',
+                'q3': 'Consider what happens when a species develops powerful technology but can\'t coordinate across different groups. If they need agreement to act, what happens when diversity or stress increases?',
+                'q4': 'Think about what can be sustained across time. Happiness can be fleeting and even destructive (addiction, denial). What\'s the deeper capacity needed to navigate an uncertain, entropic world?'
+            };
+            return feedbacks[questionId] || 'Try again!';
+        }
+
+        function showScenarioResult(scenario, approach) {
+            // Hide all results for this scenario
+            document.querySelectorAll(`[id^="${scenario}-"]`).forEach(result => {
+                result.classList.remove('show');
             });
-            updateStepView('1');
+
+            // Show selected result
+            const resultId = scenario + '-' + approach;
+            const resultElement = document.getElementById(resultId);
+            if (resultElement) {
+                resultElement.classList.add('show');
+                // Scroll to result
+                resultElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Announce to screen readers
+            announceToScreenReader('Showing ' + approach.toUpperCase() + ' response for ' + scenario + ' scenario');
+        }
+
+        function announceToScreenReader(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('role', 'status');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.className = 'visually-hidden';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+            setTimeout(() => document.body.removeChild(announcement), 1000);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' && currentModule < 5) {
+                showModule(currentModule + 1);
+            } else if (e.key === 'ArrowLeft' && currentModule > 0) {
+                showModule(currentModule - 1);
+            }
         });
+
+        // Initialize
+        window.onload = function() {
+            announceToScreenReader('Introduction to Ethics course preface loaded. Use arrow keys or navigation buttons to explore modules.');
+        };
     </script>
 </body>
 </html>
-
